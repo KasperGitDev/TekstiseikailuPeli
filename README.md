@@ -1,6 +1,8 @@
 # TekstiseikailuPeli
 Projektin nimi ja kaikki siihen osallistuneet tekijät
 
+Tekijä 2: 404Bread/Sara
+
 ## Demo-linkki:  
 Pääset sivustolleni osoitteessa [google.com](https://google.com)
 
