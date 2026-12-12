@@ -1,10 +1,7 @@
 # TekstiseikailuPeli
-Projektin nimi ja kaikki siihen osallistuneet tekijät
 
+Tekijä 1: Kasper
 Tekijä 2: 404Bread/Sara
-
-## Demo-linkki:  
-Pääset sivustolleni osoitteessa [google.com](https://google.com)
 
 ## Työmäärän jakautuminen  
 Miten työ jaettiin? Kuka teki mitä?
@@ -21,7 +18,7 @@ Miten työ jaettiin? Kuka teki mitä?
 - [Lisenssi](#lisenssi)  
 
 ## Tietoa sovelluksesta  
-[Projektin nimi] on sovellus, joka...
+TekstiseikailuPeli on peli, jossa pelaaja saa valita vaihtoehtoja ja yrittää päästä pakoon! 
 
 ## Kuvakaappaukset  
 Lisää tähän vähintään yksi kuvakaappaus toimivasta sovelluksesta  
@@ -30,14 +27,13 @@ Lisää tähän vähintään yksi kuvakaappaus toimivasta sovelluksesta
 Kuva: [Kelly Sikkema](https://unsplash.com/@kellysikkema)
 
 ## Teknologiat  
-Kuvaile, mitä teknologioita käytettiin ja mikä rooli niillä oli projektissa.  
-Käytin seuraavia teknologioita: `html`, `css`, ...
+Projektin idea on muodostaa sovellus / peli python koodilla.
 
 ## Suunnittelu
-Kuvaile, miten lähestyit ongelmaa tai sovelluksen suunnittelua. Lisää tähän vuokaavio sovelluksen toiminnasta.
+Meidät ohjeistettiin tekemään interaktiivisen tekstipohjaisen sovelluksen. Tästä tuli mieleen 80-luvun tekstiseikkailupelit, jotka olivat yleisiä kotitiekoneharrastajien keskuudessa tuohon aikaan.  Lisää tähän vuokaavio sovelluksen toiminnasta.
 
 ## Tila  
-[Projektin nimi] on vielä työn alla. `Versio 2` julkaistaan pian.
+TekstiseikailuPeli on vielä työn alla. `Versio 2` julkaistaan pian.
 
 ## Lähteet ja tekijät  
 Lista osallistujista ja lähteistä, joita käytit projektin aikana. Mainitse myös, jos käytit ChatGPT:tä tai muita tekoälytyökaluja ja miten ne auttoivat sinua.
