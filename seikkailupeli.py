@@ -1,48 +1,164 @@
-#Aloitus
+#Pelaajan tavarat
+taskut = ["Kuva", "Kynä"]
 
+#Tavaroiden tarkastaminen
+def katso_taskut():
+    print("Kannat seuraavia tavaroita:")
+    for tavara in taskut:
+        print("-", tavara)
 
-while True:
-    print("Heräät kylmyyteen. Avatessasi silmäsi huomaat makaavasi lattialla. On liaan pimeää, joten et näe missä olet. Ilma on tunkkaista ja voit kuulla",
-       "jonkin koputtavan ikkunaan.\nMitä teet?")
-    vaihtoehto = input("1. Katso ympärillesi, 2. Mene ääntä kohti, 3. Tunnustelo kannatko mitään. (Valitse 1, 2 tai 3): ")
+#Komennot
+def kysy(kysymys):
     while True:
-        if vaihtoehto == "1":
-            print("(Valitsit 1) On liian pimeää nähdäksesi mitään. Huomaat kuitenkin kuunvalon loistavan vasemmanpuoleisen ikkunan läpi. Se on kuitenkin tarpeeksi",
-            "näyttämään esineiden ääriviivat. \nMitä teet?")
-            vastaus = input("1. Tunnustele seiniä. 2. Mene kohti isointa esinettä. 3. Palaa takaisin:")
-            
-            if vastaus == "1":
-                print("(Valitsit 1) Kun tunnustelet seiniä kädelläsi tunnet miten tapetti irtoaa helposti. Pystyt kuitenkin pysymään reitillä etkä harhaille ympäriinsä. Hetken kuluttua tunnet materiaalin vaihtuvan. Mitä tunnet ei ole enään seinä vaan ovi. \nHaluatko avat oven?")
-                valinta = input("1. Kyllä. 2. Ei: ")
-            if valinta == "2":
-                break
-        
-        elif vaihtoehto == "2":
-            while True:
-                print("(Valitsit 2) Kuulet kun lattialaudat narisevat jokaisella askeleella. Huomaat äänen kuuluvan läheisestä ikkunasta. Kun katsot siitä läpi huomaat",
-                "metsää ympärilläsi. \nIkkuna itsessään on rikki ja lasinsiruja on ikkunalaudalla,"
-                "\nMitä teet?")
-                vastaus = input("1. Ota lasinsirut, 2. Katso kuinka korkea pudotus on, 3. Palaa takaisin: ")
-                if vastaus == "1":
-                     print("(Valitsit 1) Otat varovasti lasinsirut ja laitat ne mukaasi.")
+        vastaus = input(kysymys).strip().lower
 
-                if vastaus == "3":
-                    break
-        
-        
-        
-        elif vaihtoehto == "3":
-            while True:
-                with open("taskut.txt", "w", encoding="utf-8") as tiedosto:
-                    tiedosto.write("Tulitikkuaski, Kuva, Kynä")
-        
-                print("(Valitsit 3) Tunnustelet taskujasi ja huomaat kantavasi seuraavia esineitä: ")
-                with open("taskut.txt", encoding="utf-8") as tiedosto:
-                    sisalto = tiedosto.read()
-                    print(sisalto)
-                    break
-
+        if vastaus == "lopeta":
+            print("Peli lopetettu. Kiitos pelaamisesta!")
+            quit()
+        elif vastaus == "taskut":
+            katso_taskut()
+        elif vastaus == "käytä":
+        kayta_tavaraa()
         else:
-            print("Valinta ei ole mahdollinen.")
-        break
-    break
+            return vastaus
+        
+#Tavaroiden käyttäminen
+def kayta_tavaraa():
+    print("Mitä haluat käyttää?")
+
+    tavara = kysy("Esine: ")
+
+    if tavara == "kuva":
+        if "Kuva" in taskut:
+            print("Kuva on rutattu. Suoristamisen jälkeen huomaat kuvan olevan sinusta.")
+            print("Kääntäessäsi kuvan huomaat sen takana lukevan: 9524")
+    else:
+        print("Sinulla ei ole kuvaa.")
+
+    elif tavara == "kynä":
+        if "Kynä" in taskut:
+        print("Kynä on lyijykynä, se vaikuttaa olevan ehjä.")
+    
+        else:
+            print("Sinulla ei ole kynää")
+    else:
+        print("Et voi käyttää kyseistä esinettä")
+    
+
+#lopeta peli
+def kysy(kysymys):
+    vastaus = input(kysymys)
+    if vastaus.lower() == "lopeta":
+        print("Lopetit pelin.")
+        quit()
+    return vastaus
+#Tavarat
+
+
+#Aloitus
+def aloitus():
+    while True:
+        print("Heräät kylmyyteen, avatessasi silmäsi huomaat makaavasi lattialla. Kuunvalon ansiosta näet ympärillesi.")
+        print("Ilma on tunkkaista. Missä tahansa oletkin, paikka vaikuttaa hylätyltä. Kuulet kuitenkin jonkin koputtavan ikkunaan")
+
+        while True:
+            print("1. Katso ympärillesi")
+            print("2. Mene ääntä kohti")
+            print("3. Katso kannatko mitään")
+            print("4. Lopeta peli")
+
+            aloitus_valinta = kysy("Mitä teet?")
+
+            if aloitus_valinta == "1":
+                print("Katsot ympärillesi. Huomaat oikealla olevan ikkunan, vasemmalla vaatekaapin ja edessäsi oven.")
+
+                yleiskatsaus_valinta = kysy("Minne haluat mennä?")
+                print("1. Tutki ikkuna")
+                print("2. Tutki vaatekaappi")
+                print("3. Mene ovelle")
+
+                if yleiskatsaus_valinta == "1":
+                    ikkuna()
+                elif yleiskatsaus_valinta == "2":
+                    kaappi()
+                elif yleiskatsaus_valinta == "3":
+                    kaytava()
+#Ikkuna
+def ikkuna():
+    print("Menet ikkunalle. Huomaat sen olevan rikki, lasinsiruja on lattialla ja ikkunalaudalla.")
+    print("Koputus tulee puun oksasta, mikä osuu ikkunaan tuulen takia.")
+
+    ikkuna_valinta = kysy("Mitä haluat tehdä?")
+    print("1. Katso ulos")
+    print("2. Ota lasinsirut")
+    print("3. Mene takaisin")
+
+    if ikkuna_valinta == "1":
+        print("Ulkona on pimeää ja puita on kaikkialla. Olet metsässä.")
+
+    elif ikkuna_valinta == "2":
+        print("Sait seuraavan esineen: Lasinsirut")
+        taskut.append("Lasinsirut")
+        return
+    elif ikkuna_valinta == "3":
+        return
+#Vaatekaappi
+def kaappi():
+    print("Avaat kaapin. Siellä ei ole muita kun rikkinäisiä vaatteita, ne ovat hyödyttömiä.")
+    return
+
+#Käytävä
+def kaytava():
+    print("Ovi ei ole lukossa, se vaikuttaa olevan laho. Avatessasi oven huomaat olevasi käytävässä.")
+    print("Oikealla on ovi, mikä on kiinni. Vasemmalla on huone, minkä ovi on jo auki.")
+
+    kaytava_kysymys = kysy("Minne haluat mennä?")
+    print("1. Oikealle")
+    print("2. Vasemmalle")
+    print("3. Takaisin")
+
+    if kaytava_kysymys == "1":
+        oikea_ovi()
+    elif kaytava_kysymys == "2":
+        kassakaappi_huone()
+    elif kaytava_kysymys == "3":
+        return
+    else:
+        print("Valinta ei ole mahdollinen")
+
+#Kassakaappi huone
+def kassakaappi_huone():
+    print("Päätät mennä vasemmalla olevaan huoneeseen. Huomaat miten siellä ei ole mitään muuta kuin pölyä, hämähäkinverkkoja, ja kassakaappi.")
+
+    kassakaappi_huone_kysymys = kysy("Mitä haluat tehdä?")
+    print("1. Katso kassakaappi")
+    print("2. Mene takaisin")
+
+    if kassakaappi_huone_kysymys == "1":
+        print("Saavut kassakaapin luokse. Se on vanhahko ja vaikuttaa olevan lukossa.")
+        print("Tarkemmalla katsonnalla huomaat sen tarvitsevan nelinumeroisen koodin.")
+#Oikea ovi
+def oikea_ovi():
+    print("Ovi vaikuttaa olevan tiukasti kiinni. Voit varmaan kuitenkin avata sen kovalla iskulla.")
+
+    oikea_ovi_kysymys = kysy("Yritätkö avata oven?")
+    print("1.Kyllä")
+    print("2. Ei")
+    if oikea_ovi_kysymys == "1":
+        print("Paiskaat koko kehon voimalla ovea.")
+        print("Ovi aukeaa, aiheuttaen ulko ilman tulevan sisään. Ilma on raikkaampaa ulkona, mutta on myös kylmempi.")
+        print("Katsoessa ympärille huomaat melkein pelkkää metsää, kuitenkin talon edustalla on hylätty auto.")
+
+        ulkona_kysymys = kysy("Mitä haluat tehdä?")
+        print("1. Mene auton luokse")
+        print("2. Mene takaisin sisälle")
+
+        if ulkona_kysymys == "1":
+            auto()
+        elif ulkona_kysymys == "2":
+            return
+    
+    elif oikea_ovi_kysymys == "2":
+        return
+#Auto
+def auto():
