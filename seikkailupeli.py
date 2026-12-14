@@ -10,7 +10,7 @@ def katso_taskut():
 #Komennot
 def kysy(kysymys):
     while True:
-        vastaus = input(kysymys).strip().lower
+        vastaus = input(kysymys).strip().lower()
 
         if vastaus == "lopeta":
             print("Peli lopetettu. Kiitos pelaamisesta!")
