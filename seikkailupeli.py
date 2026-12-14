@@ -15,10 +15,12 @@ def kysy(kysymys):
         if vastaus == "lopeta":
             print("Peli lopetettu. Kiitos pelaamisesta!")
             quit()
+
         elif vastaus == "taskut":
             katso_taskut()
+
         elif vastaus == "käytä":
-        kayta_tavaraa()
+            kayta_tavaraa()
         else:
             return vastaus
         
@@ -32,12 +34,13 @@ def kayta_tavaraa():
         if "Kuva" in taskut:
             print("Kuva on rutattu. Suoristamisen jälkeen huomaat kuvan olevan sinusta.")
             print("Kääntäessäsi kuvan huomaat sen takana lukevan: 9524")
-    else:
-        print("Sinulla ei ole kuvaa.")
+        else:
+            print("Sinulla ei ole kuvaa.")
 
     elif tavara == "kynä":
+    
         if "Kynä" in taskut:
-        print("Kynä on lyijykynä, se vaikuttaa olevan ehjä.")
+            print("Kynä on lyijykynä, se vaikuttaa olevan ehjä.")
     
         else:
             print("Sinulla ei ole kynää")
@@ -137,7 +140,7 @@ def kassakaappi_huone():
     if kassakaappi_huone_kysymys == "1":
         print("Saavut kassakaapin luokse. Se on vanhahko ja vaikuttaa olevan lukossa.")
         print("Tarkemmalla katsonnalla huomaat sen tarvitsevan nelinumeroisen koodin.")
-#Oikea ovi
+
 def oikea_ovi():
     print("Ovi vaikuttaa olevan tiukasti kiinni. Voit varmaan kuitenkin avata sen kovalla iskulla.")
 
@@ -160,5 +163,6 @@ def oikea_ovi():
     
     elif oikea_ovi_kysymys == "2":
         return
-#Auto
+
 def auto():
+    print("Saavut auton luokse. Se vaikuttaa hylätyltä ja vanhalta.")
