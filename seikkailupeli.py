@@ -7,7 +7,7 @@ def alku():
         print()
         vaihtoehto = input("1. Katso ympärillesi, 2. Mene ääntä kohti, 3. Tunnustelo kannatko mitään. 4. Mene takas nukkumaan (Lopeta peli) (Valitse 1, 2, 3 tai 4): ")
 
-        if vaihtoehto == "1":
+        if vaihtoehto == "1":  # tässä näät miten eri valinnat johtavat eri funktioihin.
             katso_ympärillesi()
         elif vaihtoehto == "2":
             ikkuna()
@@ -32,7 +32,11 @@ def katso_ympärillesi():
             print("(Valitsit 1) Kun tunnustelet seiniä kädelläsi tunnet miten tapetti irtoaa helposti. Pystyt kuitenkin pysymään reitillä etkä harhaille ympäriinsä. Hetken kuluttua tunnet materiaalin vaihtuvan. Mitä tunnet ei ole enään seinä vaan ovi. \nHaluatko avat oven?")
             print()
             valinta = input("1. Kyllä. 2. Ei: ")
-            if valinta == "2":
+            if valinta == "1":
+                # Laita tähän uusi funktio, joka jatkaa tarinaa oven jälkee. Esim. käytävä(): #
+                pass # väliaikainen "pass", saa poistaa #
+
+            elif valinta == "2":
                 print("Menet takaisin.")
                 print()
 
