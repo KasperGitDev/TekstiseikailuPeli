@@ -75,10 +75,10 @@ def aloitus():
             if aloitus_valinta == "1":
                 print("Katsot ympärillesi. Huomaat oikealla olevan ikkunan, vasemmalla vaatekaapin ja edessäsi oven.")
 
-                yleiskatsaus_valinta = kysy("Minne haluat mennä?")
                 print("1. Tutki ikkuna")
                 print("2. Tutki vaatekaappi")
                 print("3. Mene ovelle")
+                yleiskatsaus_valinta = kysy("Minne haluat mennä?")
 
                 if yleiskatsaus_valinta == "1":
                     ikkuna()
@@ -91,10 +91,11 @@ def ikkuna():
     print("Menet ikkunalle. Huomaat sen olevan rikki, lasinsiruja on lattialla ja ikkunalaudalla.")
     print("Koputus tulee puun oksasta, mikä osuu ikkunaan tuulen takia.")
 
-    ikkuna_valinta = kysy("Mitä haluat tehdä?")
+    
     print("1. Katso ulos")
     print("2. Ota lasinsirut")
     print("3. Mene takaisin")
+    ikkuna_valinta = kysy("Mitä haluat tehdä?")
 
     if ikkuna_valinta == "1":
         print("Ulkona on pimeää ja puita on kaikkialla. Olet metsässä.")
@@ -115,10 +116,10 @@ def kaytava():
     print("Ovi ei ole lukossa, se vaikuttaa olevan laho. Avatessasi oven huomaat olevasi käytävässä.")
     print("Oikealla on ovi, mikä on kiinni. Vasemmalla on huone, minkä ovi on jo auki.")
 
-    kaytava_kysymys = kysy("Minne haluat mennä?")
     print("1. Oikealle")
     print("2. Vasemmalle")
     print("3. Takaisin")
+    kaytava_kysymys = kysy("Minne haluat mennä?")
 
     if kaytava_kysymys == "1":
         oikea_ovi()
@@ -133,9 +134,9 @@ def kaytava():
 def kassakaappi_huone():
     print("Päätät mennä vasemmalla olevaan huoneeseen. Huomaat miten siellä ei ole mitään muuta kuin pölyä, hämähäkinverkkoja, ja kassakaappi.")
 
-    kassakaappi_huone_kysymys = kysy("Mitä haluat tehdä?")
     print("1. Katso kassakaappi")
     print("2. Mene takaisin")
+    kassakaappi_huone_kysymys = kysy("Mitä haluat tehdä?")
 
     if kassakaappi_huone_kysymys == "1":
         print("Saavut kassakaapin luokse. Se on vanhahko ja vaikuttaa olevan lukossa.")
@@ -144,17 +145,18 @@ def kassakaappi_huone():
 def oikea_ovi():
     print("Ovi vaikuttaa olevan tiukasti kiinni. Voit varmaan kuitenkin avata sen kovalla iskulla.")
 
-    oikea_ovi_kysymys = kysy("Yritätkö avata oven?")
     print("1.Kyllä")
     print("2. Ei")
+    oikea_ovi_kysymys = kysy("Yritätkö avata oven?")
+
     if oikea_ovi_kysymys == "1":
         print("Paiskaat koko kehon voimalla ovea.")
         print("Ovi aukeaa, aiheuttaen ulko ilman tulevan sisään. Ilma on raikkaampaa ulkona, mutta on myös kylmempi.")
         print("Katsoessa ympärille huomaat melkein pelkkää metsää, kuitenkin talon edustalla on hylätty auto.")
 
-        ulkona_kysymys = kysy("Mitä haluat tehdä?")
         print("1. Mene auton luokse")
         print("2. Mene takaisin sisälle")
+        ulkona_kysymys = kysy("Mitä haluat tehdä?")
 
         if ulkona_kysymys == "1":
             auto()
@@ -166,3 +168,5 @@ def oikea_ovi():
 
 def auto():
     print("Saavut auton luokse. Se vaikuttaa hylätyltä ja vanhalta.")
+
+aloitus()
