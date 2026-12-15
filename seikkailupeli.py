@@ -1,17 +1,5 @@
-#Aloitus valintojen vaihtoehdot:
-aloitus_valinnat = [
-    "Katso ympärillesi",
-    "Mene ääntä kohti",
-    "Katso kannatko mitään"
-]
-
-
 #Pelaajan tavarat
-#Mitää tavaroista ei poisteta, autonavaimet lisätään kun pelaaja saa kassakaappista ne
-#Kassakaapin saa auki koodilla 9524
 taskut = ["Kuva", "Kynä"]
-#Paikat
-
 
 #Tavaroiden tarkastaminen
 def katso_taskut():
@@ -30,17 +18,21 @@ def kysy(kysymys):
 
         elif vastaus == "taskut":
             katso_taskut()
+            continue
 
         elif vastaus == "käytä":
             kayta_tavaraa()
+            continue
         else:
             return vastaus
         
 #Tavaroiden käyttäminen
 def kayta_tavaraa():
-    print("Mitä haluat käyttää?")
+    print("Mitä haluat käyttää? ")
 
     tavara = kysy("Esine: ")
+    if tavara == "takaisin":
+        return
 
     if tavara == "kuva":
         if "Kuva" in taskut:
@@ -61,31 +53,21 @@ def kayta_tavaraa():
     
 
 
+
 #Aloitus
 def aloitus():
-    print("Heräät kylmyyteen, avatessasi silmäsi huomaat makaavasi lattialla. Kuunvalon ansiosta näet ympärillesi.")
-    print("Ilma on tunkkaista. Missä tahansa oletkin, paikka vaikuttaa hylätyltä. Kuulet kuitenkin jonkin koputtavan ikkunaan")
-
     while True:
-        print("Mitä teet?")
+        print("Heräät kylmyyteen, avatessasi silmäsi huomaat makaavasi lattialla. Kuunvalon ansiosta näet ympärillesi.")
+        print("Ilma on tunkkaista. Missä tahansa oletkin, paikka vaikuttaa hylätyltä. Kuulet kuitenkin jonkin koputtavan ikkunaan")
 
-        #Tämä kohta v pitää lisätä jokaiseen valintaan käytteän kyseisen kohdan lista valintaa. Esim. ikkuna_valinnat = [
-        for i in range(len(aloitus_valinnat)):
-            print(f"{i + 1}. {aloitus_valinnat[i]}")
+        while True:
+            print("1. Katso ympärillesi")
+            print("2. Mene ääntä kohti")
+            print("3. Katso kannatko mitään")
+            print("4. Lopeta peli")
 
-        aloitus_valinta = kysy("Valitse: ")
+            aloitus_valinta = kysy("Mitä teet? ")
 
-        print("1. Katso ympärillesi")
-        print("2. Mene ääntä kohti")
-        print("3. Katso kannatko mitään")
-        print("Lopeta")
-
-
-        #Katso ympärille poisto
-        if aloitus_valinta == "1" and "Katso ympärillesi" in aloitus_valinnat:
-            aloitus_valinnat.remove("Katso ympärillesi")
-
-            #Aloituksen ensimmäinen valinta (katso ympärille):
             if aloitus_valinta == "1":
                 print("Katsot ympärillesi. Huomaat oikealla olevan ikkunan, vasemmalla vaatekaapin ja edessäsi oven.")
 
@@ -100,29 +82,7 @@ def aloitus():
                     kaappi()
                 elif yleiskatsaus_valinta == "3":
                     kaytava()
-
-            #Aloitus valinnan toinen valinta (katso ääni) poisto:
-        elif aloitus_valinta == "2" and "Mene ääntä kohti" in aloitus_valinnat:
-            aloitus_valinnat.remove("Mene ääntä kohti")
-            aani()
-        elif aloitus_valinta == "3":
-            katso_taskut()
-
-
-        else:
-            print("Valinta ei ole mahdollinen")
-def aani():
-    print("Menet ääntä kohti, se vaikuttaa tulevan ikkunasta. Oksa koputtaa rikkinäistä ikkunaa tuulen takia.")
-    return
-
 #Ikkuna
-#Ikkuna vaihtoehdot
-#Pelaajan valittua Katso ulos tai Ota lasinsirut, niin ne poistuvat valinnoista
-ikkuna_valinnat = [
-    "Katso ulos",
-    "Ota lasinsirut",
-    "Mene takaisin"
-]
 def ikkuna():
     print("Menet ikkunalle. Huomaat sen olevan rikki, lasinsiruja on lattialla ja ikkunalaudalla.")
     print("Koputus tulee puun oksasta, mikä osuu ikkunaan tuulen takia.")
@@ -140,28 +100,15 @@ def ikkuna():
         print("Sait seuraavan esineen: Lasinsirut")
         taskut.append("Lasinsirut")
         return
-    
     elif ikkuna_valinta == "3":
-        #Pelaaja menee takaisin aloitukseen
         return
-    
-    else:
-        print("Valinta ei ole mahdollinen")
-
 #Vaatekaappi
 def kaappi():
     print("Avaat kaapin. Siellä ei ole muita kun rikkinäisiä vaatteita, ne ovat hyödyttömiä.")
     return
 
 #Käytävä
-#Käytävä valinnat
-kaytava_valinnat = [
-    "Oikealle",
-    "Vasemmalle",
-    "Takaisin"
-]
 def kaytava():
-    #Ei poista mitään vaihtoehtoja
     print("Ovi ei ole lukossa, se vaikuttaa olevan laho. Avatessasi oven huomaat olevasi käytävässä.")
     print("Oikealla on ovi, mikä on kiinni. Vasemmalla on huone, minkä ovi on jo auki.")
 
@@ -180,11 +127,6 @@ def kaytava():
         print("Valinta ei ole mahdollinen")
 
 #Kassakaappi huone
-#Kassakaappi huone kysymykset:
-kassakaappi_huone_valinnat = [
-    "Katso kassakaappi",
-    "Mene takaisin"
-]
 def kassakaappi_huone():
     print("Päätät mennä vasemmalla olevaan huoneeseen. Huomaat miten siellä ei ole mitään muuta kuin pölyä, hämähäkinverkkoja, ja kassakaappi.")
 
@@ -195,40 +137,7 @@ def kassakaappi_huone():
     if kassakaappi_huone_kysymys == "1":
         print("Saavut kassakaapin luokse. Se on vanhahko ja vaikuttaa olevan lukossa.")
         print("Tarkemmalla katsonnalla huomaat sen tarvitsevan nelinumeroisen koodin.")
-        print("Haluatko avata kassakaapin?")
-        kassakaappi()
-
-    elif kassakaappi_huone_kysymys == 2:
-        print("Päätät mennä takaisin")
-        #Pelaaja menee takaisin käytävälle
-        return
-
-kassakaappi_valinnat = [
-    "Kyllä",
-    "Ei"
-
-]
-def kassakaappi():
-    print("1. Kyllä")
-    print("2. Ei")
-
-    kassakaappi_kysymys = kysy("Valitse: ")
-    if kassakaappi_kysymys == "1":
-        int(input("Syötä koodi: "))
-        #Tarvitsee 4 numeroisen koodin joka on 9524, pelaaja löytää sen kuva esineen takana
-
-
-    elif kassakaappi_kysymys == "2":
-        print("Menet takaisin")
-        #Palaa takaisin huoneeseen, ilman kassakaappi vaihtoehdon poistamista
-        return
-
-
-#Oikea ovi valinnat:
-oikea_ovi_valinnat = [
-    "Kyllä",
-    "Ei"
-]
+#Oikea ovi
 def oikea_ovi():
     print("Ovi vaikuttaa olevan tiukasti kiinni. Voit varmaan kuitenkin avata sen kovalla iskulla.")
 
@@ -245,22 +154,16 @@ def oikea_ovi():
         print("2. Mene takaisin sisälle")
         ulkona_kysymys = kysy("Mitä haluat tehdä? ")
 
-        #Menee auto kohtaan:
+        #Menee auton luokse
         if ulkona_kysymys == "1":
             auto()
-
-            #Menee takaisin käytävä vaihtoehtoon:
+            #Menee takaisin käytävä vaihtoehtoon
         elif ulkona_kysymys == "2":
             return
     
     elif oikea_ovi_kysymys == "2":
-        #Ei poista oikea_ovi_kysymystä (pelaaja voi mennä ovelle myöhemmin)
         return
 
-auto_valinnat = [
-    "Mene takaisin taloon",
-    "Katso voitko avata auton oven"
-]
 def auto():
     print("Saavut auton luokse. Se vaikuttaa hylätyltä ja vanhalta. Ikkunat ovat rikki ja metalli on ruosteessa.")
     print("Lähemmällä tutkinnalla huomaat renkaiden olevan ehjät. Konepellin alla olevat osat ovat ehjiä.")
@@ -273,7 +176,6 @@ def auto():
     auto_kysymys = kysy("Mitä haluat tehdä? ")
 
     if auto_kysymys == "1":
-        #Ei poista auto_kysymystä
         return
     
     elif auto_kysymys == "2":
@@ -294,4 +196,3 @@ def auto():
             print("Päätät olla avaamatta autoa")
             return kaytava
 aloitus()
-kysy()
