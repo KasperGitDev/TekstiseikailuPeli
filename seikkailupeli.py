@@ -160,94 +160,107 @@ def kaytava():
 #Kassakaappi huone
 def kassakaappi_huone():
     print("Päätät mennä vasemmalla olevaan huoneeseen. Huomaat miten siellä ei ole mitään muuta kuin pölyä, hämähäkinverkkoja, ja kassakaappi.")
+    while True:
+        print("1. Katso kassakaappi")
+        print("2. Mene takaisin")
+        kassakaappi_huone_kysymys = kysy("Mitä haluat tehdä? ")
 
-    print("1. Katso kassakaappi")
-    print("2. Mene takaisin")
-    kassakaappi_huone_kysymys = kysy("Mitä haluat tehdä? ")
+        if kassakaappi_huone_kysymys == "1":
+            print("Saavut kassakaapin luokse. Se on vanhahko ja vaikuttaa olevan lukossa.")
+            print("Tarkemmalla katsonnalla huomaat sen tarvitsevan nelinumeroisen koodin.")
+            kassakaappi()
 
-    if kassakaappi_huone_kysymys == "1":
-        print("Saavut kassakaapin luokse. Se on vanhahko ja vaikuttaa olevan lukossa.")
-        print("Tarkemmalla katsonnalla huomaat sen tarvitsevan nelinumeroisen koodin.")
-        print("Haluatko avata kassakaapin?")
-        kassakaappi()
-
-    elif kassakaappi_huone_kysymys == 2:
-        print("Päätät mennä takaisin")
-        #Pelaaja menee takaisin käytävälle
-        return
+        elif kassakaappi_huone_kysymys == "2":
+            print("Päätät mennä takaisin")
+            #Pelaaja menee takaisin käytävälle
+            return kaytava()
 
 
 #Kassakaappi
 def kassakaappi():
-    print("1. Kyllä")
-    print("2. Ei")
+    while True:
+        print("Haluatko yrittää avata kassakaapin?")
+        print("1. Kyllä")
+        print("2. Ei")
 
-    kassakaappi_kysymys = kysy("Valitse: ")
-    if kassakaappi_kysymys == "1":
-        int(input("Syötä koodi: "))
-        #Tarvitsee 4 numeroisen koodin joka on 9524, pelaaja löytää sen kuva esineen takana
+        kassakaappi_kysymys = kysy("Valitse: ")
+        if kassakaappi_kysymys == "1":
+            koodi = int(input("Syötä koodi: "))
 
-    elif kassakaappi_kysymys == "2":
-        print("Menet takaisin")
-        #Palaa takaisin huoneeseen
-        return
+            if koodi == 9524:
+                print("Koodi on oikein! Kassakaappi narisee auki ja sisältä löytyy haaleita papereita sekä pölysiä osakekirjoja.")
+                print("Kaapista löytyy myös pölyset autonavaimet, päätät ottaa ne talteen.")
+                print("Saat seuraavan esineen: Autonavaimet")
+                taskut.append("Autonavaimet")
+                return kassakaappi_huone()
+            else:
+                print("Koodi on väärin. Kassakaappi pysyy lukittuna.")
+                return kassakaappi()
+            
+            #Tarvitsee 4 numeroisen koodin joka on 9524, pelaaja löytää sen kuva esineen takana
+
+        elif kassakaappi_kysymys == "2":
+            print("Menet takaisin")
+            #Palaa takaisin huoneeseen
+            return kassakaappi_huone()
     
 #Oikea ovi
 def oikea_ovi():
-    print("Ovi vaikuttaa olevan tiukasti kiinni. Voit varmaan kuitenkin avata sen kovalla iskulla.")
+    while True:
+        print("Ovi vaikuttaa olevan tiukasti kiinni. Voit varmaan kuitenkin avata sen kovalla iskulla.")
+        print("1.Kyllä")
+        print("2. Ei")
+        oikea_ovi_kysymys = kysy("Yritätkö avata oven? ")
 
-    print("1.Kyllä")
-    print("2. Ei")
-    oikea_ovi_kysymys = kysy("Yritätkö avata oven? ")
+        if oikea_ovi_kysymys == "1":
+            print("Paiskaat koko kehon voimalla ovea.")
+            print("Ovi aukeaa, aiheuttaen ulko ilman tulevan sisään. Ilma on raikkaampaa ulkona, mutta on myös kylmempi.")
+            print("Katsoessa ympärille huomaat melkein pelkkää metsää, kuitenkin talon edustalla on hylätty auto.")
 
-    if oikea_ovi_kysymys == "1":
-        print("Paiskaat koko kehon voimalla ovea.")
-        print("Ovi aukeaa, aiheuttaen ulko ilman tulevan sisään. Ilma on raikkaampaa ulkona, mutta on myös kylmempi.")
-        print("Katsoessa ympärille huomaat melkein pelkkää metsää, kuitenkin talon edustalla on hylätty auto.")
+            print("1. Mene auton luokse")
+            print("2. Mene takaisin sisälle")
+            ulkona_kysymys = kysy("Mitä haluat tehdä? ")
 
-        print("1. Mene auton luokse")
-        print("2. Mene takaisin sisälle")
-        ulkona_kysymys = kysy("Mitä haluat tehdä? ")
-
-        #Menee auton luokse
-        if ulkona_kysymys == "1":
-            auto()
-            #Menee takaisin käytävä vaihtoehtoon
-        elif ulkona_kysymys == "2":
+            #Menee auton luokse
+            if ulkona_kysymys == "1":
+                auto()
+                #Menee takaisin käytävä vaihtoehtoon
+            elif ulkona_kysymys == "2":
+                return
+        
+        elif oikea_ovi_kysymys == "2":
             return
-    
-    elif oikea_ovi_kysymys == "2":
-        return
 
 def auto():
-    print("Saavut auton luokse. Se vaikuttaa hylätyltä ja vanhalta. Ikkunat ovat rikki ja metalli on ruosteessa.")
-    print("Lähemmällä tutkinnalla huomaat renkaiden olevan ehjät. Konepellin alla olevat osat ovat ehjiä.")
-    print("Voit tästä päätellä auton olevan toimintakykyinen. Et kuitenkaan näe autonavaimia virtalukossa.")
-    print("Ehkä ne löytyvät talosta?")
+    while True:
+        print("Saavut auton luokse. Se vaikuttaa hylätyltä ja vanhalta. Ikkunat ovat rikki ja metalli on ruosteessa.")
+        print("Lähemmällä tutkinnalla huomaat renkaiden olevan ehjät. Konepellin alla olevat osat ovat ehjiä.")
+        print("Voit tästä päätellä auton olevan toimintakykyinen. Et kuitenkaan näe autonavaimia virtalukossa.")
+        print("Ehkä ne löytyvät talosta?")
 
-    print("1. Mene takaisin taloon")
-    print("2. Katso voitko avata auton oven")
+        print("1. Mene takaisin taloon")
+        print("2. Katso voitko avata auton oven")
 
-    auto_kysymys = kysy("Mitä haluat tehdä? ")
+        auto_kysymys = kysy("Mitä haluat tehdä? ")
 
-    if auto_kysymys == "1":
-        return kaytava()
-    
-    elif auto_kysymys == "2":
-        print("Kokeilet auton ulkoa päin ovenkahvaa, mutta ovi ei aukea.")
-        print("Huomaat kuitenkin ikkunan olevan tarpeeksi rikki työntääksesi kätesi sen läpi.")
-        print("Ehkä voisit yrittää avata auton sisältä päin työntämällä kätesi rikkinäisen ikkunan läpi?")
-
-        print("1. Kyllä")
-        print("2. Ei")
-        tyonna = kysy("Työnnätkö? ")
-        if tyonna == "1":
-            print("Kurotat kätesi varovasti ikkunan läpi.")
-            print("Onneksesi onnistut siinä ilman vahinkoja ja saat oven auki sisältä päin.")
-            print("Huomaat auton penkillä olevan rikkinäisen kartan ja päätät ottaa sen mukaan")
-            #Kartta lisätään
-            taskut.append("Rikkinäinen kartta")
-        elif tyonna == "2":
-            print("Päätät olla avaamatta autoa")
+        if auto_kysymys == "1":
             return kaytava()
+        
+        elif auto_kysymys == "2":
+            print("Kokeilet auton ulkoa päin ovenkahvaa, mutta ovi ei aukea.")
+            print("Huomaat kuitenkin ikkunan olevan tarpeeksi rikki työntääksesi kätesi sen läpi.")
+            print("Ehkä voisit yrittää avata auton sisältä päin työntämällä kätesi rikkinäisen ikkunan läpi?")
+
+            print("1. Kyllä")
+            print("2. Ei")
+            tyonna = kysy("Työnnätkö? ")
+            if tyonna == "1":
+                print("Kurotat kätesi varovasti ikkunan läpi.")
+                print("Onneksesi onnistut siinä ilman vahinkoja ja saat oven auki sisältä päin.")
+                print("Huomaat auton penkillä olevan rikkinäisen kartan ja päätät ottaa sen mukaan")
+                #Kartta lisätään
+                taskut.append("Rikkinäinen kartta")
+            elif tyonna == "2":
+                print("Päätät olla avaamatta autoa")
+                return kaytava()
 aloitus()
