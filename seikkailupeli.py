@@ -153,7 +153,7 @@ def kaytava():
         elif kaytava_kysymys == "2":
             kassakaappi_huone()
         elif kaytava_kysymys == "3":
-            return
+            return katso_ymparille()
         else:
             print("Valinta ei ole mahdollinen")
 
@@ -226,18 +226,17 @@ def oikea_ovi():
                 auto()
                 #Menee takaisin käytävä vaihtoehtoon
             elif ulkona_kysymys == "2":
-                return
+                return kaytava()
         
         elif oikea_ovi_kysymys == "2":
-            return
+            return kaytava()
 
 def auto():
+    print("Saavut auton luokse. Se vaikuttaa hylätyltä ja vanhalta. Ikkunat ovat rikki ja metalli on ruosteessa.")
+    print("Lähemmällä tutkinnalla huomaat renkaiden olevan ehjät. Konepellin alla olevat osat ovat ehjiä.")
+    print("Voit tästä päätellä auton olevan toimintakykyinen. Et kuitenkaan näe autonavaimia virtalukossa.")
+    print("Ehkä ne löytyvät talosta?")
     while True:
-        print("Saavut auton luokse. Se vaikuttaa hylätyltä ja vanhalta. Ikkunat ovat rikki ja metalli on ruosteessa.")
-        print("Lähemmällä tutkinnalla huomaat renkaiden olevan ehjät. Konepellin alla olevat osat ovat ehjiä.")
-        print("Voit tästä päätellä auton olevan toimintakykyinen. Et kuitenkaan näe autonavaimia virtalukossa.")
-        print("Ehkä ne löytyvät talosta?")
-
         print("1. Mene takaisin taloon")
         print("2. Katso voitko avata auton oven")
 
@@ -245,22 +244,32 @@ def auto():
 
         if auto_kysymys == "1":
             return kaytava()
-        
-        elif auto_kysymys == "2":
-            print("Kokeilet auton ulkoa päin ovenkahvaa, mutta ovi ei aukea.")
-            print("Huomaat kuitenkin ikkunan olevan tarpeeksi rikki työntääksesi kätesi sen läpi.")
-            print("Ehkä voisit yrittää avata auton sisältä päin työntämällä kätesi rikkinäisen ikkunan läpi?")
 
-            print("1. Kyllä")
-            print("2. Ei")
-            tyonna = kysy("Työnnätkö? ")
-            if tyonna == "1":
-                print("Kurotat kätesi varovasti ikkunan läpi.")
-                print("Onneksesi onnistut siinä ilman vahinkoja ja saat oven auki sisältä päin.")
-                print("Huomaat auton penkillä olevan rikkinäisen kartan ja päätät ottaa sen mukaan")
-                #Kartta lisätään
-                taskut.append("Rikkinäinen kartta")
-            elif tyonna == "2":
-                print("Päätät olla avaamatta autoa")
-                return kaytava()
+
+        elif auto_kysymys == "2":
+            if taskut.count("Autonavaimet") > 0:
+                print("Autonavaimet jotkä löysit talosta loksahtavat auton lukot auki ja pääset sisälle. Onneksesi auto toimii ja voit lähteä ajamaan pois.")
+                print("Nimetön sankari jatkaa matkaansa autolla, jättäen taakseen hylätyn talon.")
+                print()
+                print("Tarina päätty tähän. Onneksi olkoon! Olet voittanut pelin!")
+                quit()
+
+            else:
+                print("Kokeilet auton ulkoa päin ovenkahvaa, mutta ovi ei aukea.")
+                print("Huomaat kuitenkin ikkunan olevan tarpeeksi rikki työntääksesi kätesi sen läpi.")
+                print("Ehkä voisit yrittää avata auton sisältä päin työntämällä kätesi rikkinäisen ikkunan läpi?")
+
+                print("1. Kyllä")
+                print("2. Ei")
+                tyonna = kysy("Työnnätkö? ")
+                if tyonna == "1":
+                    print("Kurotat kätesi varovasti ikkunan läpi.")
+                    print("Onneksesi onnistut siinä ilman vahinkoja ja saat oven auki sisältä päin.")
+                    print("Huomaat auton penkillä olevan rikkinäisen kartan ja päätät ottaa sen mukaan")
+                    print("Saat seuraavan esineen: Rikkinäinen kartta")
+                    #Kartta lisätään
+                    taskut.append("Rikkinäinen kartta")
+                elif tyonna == "2":
+                    print("Päätät olla avaamatta autoa")
+                    return kaytava()
 aloitus()
