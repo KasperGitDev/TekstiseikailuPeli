@@ -1,3 +1,4 @@
+#Importataan time moduuli, jotta voidaan käyttää time.sleep() funktiota. Tämä kikka löytyi lähteissä mainitusta Youtube videosta.
 import time
 
 #Pelaajan tavarat
@@ -361,10 +362,12 @@ def ulkona():
         ulkona_kysymys = kysy("Mitä haluat tehdä? ")
         print()
 
+        #Pelaaja menee auton luokse. Menee auto() kohtaan    
         if ulkona_kysymys == "1":
             tallenna_valinta("Meni auton luokse")
             auto()
         elif ulkona_kysymys == "2":
+            #Pelaaja menee takaisin sisälle. Menee kaytava() kohtaan
             print("Menet takaisin sisälle")
             return
         else:
