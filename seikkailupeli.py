@@ -71,6 +71,7 @@ def kayta_tavaraa():
         if "Kuva" in taskut:
             print("Kuva on rutattu. Suoristamisen jälkeen huomaat kuvan olevan sinusta.")
             print("Kääntäessäsi kuvan huomaat sen takana lukevan: 9524")
+            print("Mitä varten numero on siinä?")
 
         #Jos pelaajalla ei ole kuvaa:
         else:
@@ -85,6 +86,38 @@ def kayta_tavaraa():
         #Jos pelaajalla ei ole kynää:
         else:
             print("Sinulla ei ole kynää")
+
+    #Jos pelaaja kirjoittaa, lasinsirut, kun on valitsemassa tavaran käyttämistä:
+    elif tavara == "lasinsirut":
+        if "Lasinsirut" in taskut:
+            print("Lasinsirut ovat peräisin ikkunasta. Ne ovat hyviä teräviä ja hauraita.")
+
+        #Jos pelaajalla ei ole lasinsiruja:
+        else:
+            print("Sinulla ei ole lasinsiruja")
+
+    #Jos pelaaja kirjoittaa, rikkinäinen kartta, kun on valitsemassa tavaran käyttämistä:
+    elif tavara == "rikkinäinen kartta":
+        if "Rikkinäinen kartta" in taskut:
+            print("Löysit kartan auton penkiltä. Vaikka se on rikkinäinen ja kulunut sitä pystyy lukemaan.")
+            print("Kartta vaikuttaa näyttävän lähialueen. Siinä näkyy pieni talo metsän keskellä. Päättelet tämän olevan sijaintisi.")
+            print("Huomaat, miten kauempana vaikuttaa olevan jokin kylä. Ehkä saat sieltä vastauksia tilanteeseesi?")
+
+        #Jos pelaajalla ei ole rikkinäistä karttaa:
+        else:
+            print("Sinulla ei ole karttaa")
+
+
+    #Jos pelaaja kirjoittaa, autonavaimet, kun on valitsemassa tavaran käyttämistä:
+    elif tavara == "autonavaimet":
+        if "Autonavaimet" in taskut:
+            print("Löysit autonavaimet kuluneesta kassakaapista. Ne näyttävät vanhoilta ja mekaanisilta.")
+            print("Ehkä auto on vielä jossain?")
+
+        #Jos pelaajalla ei ole autonavaimia:
+        else:
+            print("Sinulla ei ole autonavaimia")
+
 
         #Jos pelaaja kirjoittaa jotakin, mitä ei vielä omista:
     else:
@@ -113,7 +146,8 @@ def intro():
 def aloitus():
     while True:
         print("Heräät kylmyyteen, avatessasi silmäsi huomaat makaavasi lattialla. Kuunvalon ansiosta näet ympärillesi.")
-        print("Ilma on tunkkaista. Missä tahansa oletkin, paikka vaikuttaa hylätyltä. Kuulet kuitenkin jonkin koputtavan ikkunaan")
+        print("Ilma on tunkkaista. Missä tahansa oletkin, paikka vaikuttaa hylätyltä. Et tiedä miten jouduit tänne, muistisi on sakea.")
+        print("Kuulet jonkin koputtavan ikkunaan")
 
         while True:
             print("1. Katso ympärillesi")
@@ -394,7 +428,7 @@ def auto():
         elif auto_kysymys == "2":
             if taskut.count("Autonavaimet") > 0:
                 tallenna_valinta("Avasi oven ja sai auton käyntiin, voitti pelin")
-                print("Autonavaimet, jotka löysit talosta loksahtavat autonlukkoon, saat sen auki ja pääset sisälle. Onneksesi auto toimii ja voit lähteä ajamaan pois.")
+                print("Autonavaimet, jotka löysit talosta loksahtavat auton lukkoon, saat sen auki ja pääset sisälle. Onneksesi auto toimii ja voit lähteä ajamaan pois.")
                 print("Nimetön sankari jatkaa matkaansa autolla, jättäen taakseen hylätyn talon.")
                 time.sleep(3)
                 print()

@@ -1,8 +1,1 @@
-Katsoi ympärille
-Meni ovelle
-Meni oikealle sijaitsevalle ovelle
-Avasi oikealla sijaitsevan oven
-Meni vasemmalle kassakaappihuoneeseen
-Katsoi kassakaappiin
-Meni auton luokse
-Avasi oven ja sai auton käyntiin, voitti pelin
+Katsoi äänen
