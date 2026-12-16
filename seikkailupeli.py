@@ -122,6 +122,14 @@ def kayta_tavaraa():
         #Jos pelaaja kirjoittaa jotakin, mitä ei vielä omista:
     else:
         print("Et voi käyttää kyseistä esinettä")
+
+#Tavaroiden lisääminen ilman tuplaantumista
+def lisaa_tavara(tavara):
+    if tavara not in taskut:
+        print("Sait seuraavan esineen:", tavara)
+        taskut.append(tavara)
+    else:
+        print("Olet jo ottanut tämän esineen.")
     
 def intro():
     open("valinnat.txt", "w", encoding="utf-8").close()
@@ -253,8 +261,7 @@ def ikkuna():
         #Pelaaja ottaa lasinsirut
         elif ikkuna_valinta == "2":
             tallenna_valinta("Otti lasinsirut")
-            print("Sait seuraavan esineen: Lasinsirut")
-            taskut.append("Lasinsirut")
+            lisaa_tavara("Lasinsirut")
             return
 
         #Pelaaja menee takaisin
@@ -345,8 +352,7 @@ def kassakaappi():
             if koodi == "9524":
                 print("Koodi on oikein! Kassakaappi narisee auki ja sisältä löytyy haaleita papereita sekä pölyisiä osakekirjoja.")
                 print("Kaapista löytyy myös pölyiset autonavaimet, päätät ottaa ne talteen.")
-                print("Sait seuraavan esineen: Autonavaimet")
-                taskut.append("Autonavaimet")
+                lisaa_tavara("Autonavaimet")
                 return 
             
             #Jos koodi on väärin. Menee takaisin kassakaappi() kohtaan
@@ -454,9 +460,7 @@ def auto():
                         print("Kurotat kätesi varovasti ikkunan läpi.")
                         print("Onneksesi onnistut siinä ilman vahinkoja ja saat oven auki sisältä päin.")
                         print("Huomaat auton penkillä olevan rikkinäisen kartan ja päätät ottaa sen mukaan")
-                        print("Saat seuraavan esineen: Rikkinäinen kartta")
-                        #Kartta lisätään
-                        taskut.append("Rikkinäinen kartta")
+                        lisaa_tavara("Rikkinäinen kartta")
                         break
 
                     #Pelaaja ei työnnä kättä läpi. Menee takaisin kaytava() kohtaan
