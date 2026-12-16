@@ -10,6 +10,11 @@ Sara teki tarinan, raa'an rungon ja valinnat.
 Kasper auttoi suunnitelussa sekä korjasi koodia.  
 
 Monet asiat tehtiin kuitenkin yhdessä, kuten tämä README-tiedosto!
+
+## Esittelyvideo:  
+Tässä on lyhyt esittelyvideo, jossa vilkaistaan nopeasti läpi README-tiedosto, pelin koodi sekä pikku demo.  
+Linkki videoon: **<https://www.youtube.com/watch?v=X7zVXPtOcuQ>**
+
 ## Sisällysluettelo:
 
 - [Tietoa sovelluksesta](#tietoa-sovelluksesta)
