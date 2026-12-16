@@ -1,15 +1,15 @@
 
 # TekstiseikailuPeli
 
-Tekijä 1: Kasper
-Tekijä 2: Sara
+Tekijät: Sara ja Kasper
 
 ## Työmäärän jakautuminen  
 Miten työ jaettiin? Kuka teki mitä?
 
+Sara teki tarinan, raa'an rungon ja valinnat.  
+Kasper auttoi suunnitelussa sekä korjasi koodia.  
 
-Sara teki tarinan, raa'an rungon ja valinnat.
-
+Monet asiat tehtiin kuitenkin yhdessä, kuten tämä README-tiedosto!
 ## Sisällysluettelo:
 
 - [Tietoa sovelluksesta](#tietoa-sovelluksesta)
@@ -69,4 +69,5 @@ Lista osallistujista ja lähteistä, joita käytit projektin aikana. Mainitse my
 
 
 ## Lisenssi  
-MIT-lisenssi © Kasper
+MIT-lisenssi © 2026 Kasper ja Sara  
+Katso täydet ehdot [LICENSE](LICENSE)-tiedostosta.
