@@ -1,3 +1,5 @@
+import time
+
 #Pelaajan tavarat
 taskut = ["Kuva", "Kynä"]
 
@@ -87,6 +89,24 @@ def kayta_tavaraa():
     else:
         print("Et voi käyttää kyseistä esinettä")
     
+def intro():
+    open("valinnat.txt", "w", encoding="utf-8").close()
+
+    print("Tervetuloa seikkailupeliin!")
+    print("Tässä pelissä voit tehdä valintoja, jotka vaikuttavat tarinan kulkuun.")
+    time.sleep(2)
+    print("Voit kirjoittaa 'lopeta' missä tahansa pelin kohdassa lopettaaksesi pelin.")
+    time.sleep(2)
+    print("Voit kirjoittaa 'taskut' missä tahansa pelin kohdassa nähdäksesi mitä tavaroita kannat.")
+    time.sleep(2)
+    print("Voit kirjoittaa 'käytä' missä tahansa pelin kohdassa käyttääksesi tavaraa, jonka olet löytänyt. (Tämä kannattaa muistaa!)")
+    time.sleep(3)
+    print("Onnea seikkailuun!")
+    time.sleep(3)
+    print()
+    print("------------------------------------------------------------------")
+    print()
+    aloitus()
 
 #Aloitus
 def aloitus():
@@ -101,6 +121,7 @@ def aloitus():
             print("4. Lopeta peli")
 
             aloitus_valinta = kysy("Mitä teet? ")
+            print()
 
             #Pelaaja katsoo ympärille. Menee katso_ymparille() kohtaan
             if aloitus_valinta == "1":
@@ -127,14 +148,14 @@ def aloitus():
 
 # Reitti 1 (main)
 def katso_ymparille(): 
-    print("Katsot ympärillesi. Oikealla näkyy vaatekaappi ja vasemallasi on ovi.")
+    print("Katsot ympärillesi. Oikealla näkyy vaatekaappi ja vasemmallasi on ovi.")
     while True:
         print("1. Tutki vaatekaappia")
         print("2. Mene ovelle")
         print("3. Mene takaisin")
 
         yleiskatsaus_valinta = kysy("Minne haluat mennä? ")
-
+        print()
         #Pelaaja tutkii vaatekaapin. Menee kaappi() kohtaan
         if yleiskatsaus_valinta == "1":
             tallenna_valinta("Katsoi vaatekaapin")
@@ -147,7 +168,7 @@ def katso_ymparille():
 
         #Pelaaja menee takaisin aloitukseen. Menee aloitus() kohtaan
         elif yleiskatsaus_valinta == "3":
-            return aloitus()
+            return
 
         #Pelaaja valitsee valinnnan, joka ei ole mahdollinen
         else:
@@ -161,6 +182,7 @@ def aani():
         print("2. Mene takaisin")
 
         aani_valinta = kysy("Mitä haluat tehdä? ")
+        print()
 
         #Pelaaja menee ääntä kohti/tutkii ikkunan. Menee ikkuna() kohtaan
         if aani_valinta == "1":
@@ -169,7 +191,7 @@ def aani():
 
         #Pelaaja menee takaisin aloitukseen. Menee aloitus() kohtaan
         elif aani_valinta == "2":
-            return aloitus()
+            return
 
         #Pelaaja valitsee valinnan, joka ei ole mahdollinen
         else:
@@ -186,6 +208,7 @@ def ikkuna():
         print("3. Mene takaisin")
 
         ikkuna_valinta = kysy("Mitä haluat tehdä? ")
+        print()
 
         #Pelaaja katsoo ikkunan läpi
         if ikkuna_valinta == "1":
@@ -222,6 +245,7 @@ def kaytava():
         print("2. Vasemmalle")
         print("3. Takaisin")
         kaytava_kysymys = kysy("Minne haluat mennä? ")
+        print()
 
         #Pelaaja menee oikealle ovelle. Menee oikea_ovi() kohtaan
         if kaytava_kysymys == "1":
@@ -235,7 +259,7 @@ def kaytava():
 
         #Pelaaja palaa takaisin edelliseen huoneeseen. Menee katso_ymparille() kohtaan
         elif kaytava_kysymys == "3":
-            return katso_ymparille()
+            return
 
         #Pelaaja valitsee vaihtoehdon, joka ei ole mahdollinen
         else:
@@ -249,7 +273,7 @@ def kassakaappihuone():
         print("1. Tutki kassakaappia")
         print("2. Mene takaisin")
         kassakaappihuone_kysymys = kysy("Mitä haluat tehdä? ")
-
+        print()
         #Pelaaja tutkii kassakaappia. Menee kassakaappi() kohtaan
         if kassakaappihuone_kysymys == "1":
             tallenna_valinta("Katsoi kassakaappiin")
@@ -260,7 +284,7 @@ def kassakaappihuone():
         #Pelaaja menee takaisin käytävälle. Menee kaytava() kohtaan        
         elif kassakaappihuone_kysymys == "2":
             print("Päätät mennä takaisin")
-            return kaytava()
+            return
                 #Pelaaja valitsee vaihtoehdon, joka ei ole mahdollinen
         else:
             print("Valitse jokin vaihtoehdoista (1 tai 2)")
@@ -275,30 +299,32 @@ def kassakaappi():
         print("2. Ei")
 
         kassakaappi_kysymys = kysy("Valitse: ")
+        print()
         #Tarvitsee 4 numeroisen koodin joka on 9524, pelaaja löytää sen kuva esineen takana
 
         if kassakaappi_kysymys == "1":
-            koodi = int(input("Syötä koodi: "))
+            koodi = kysy("Syötä koodi: ")
+            print()
 
             #Jos koodi on oikein. Meenee autonavainten saamisen jälkeen kassakaappihuone() kohtaan 
-            if koodi == 9524:
+            if koodi == "9524":
                 print("Koodi on oikein! Kassakaappi narisee auki ja sisältä löytyy haaleita papereita sekä pölyisiä osakekirjoja.")
                 print("Kaapista löytyy myös pölyiset autonavaimet, päätät ottaa ne talteen.")
                 print("Sait seuraavan esineen: Autonavaimet")
                 taskut.append("Autonavaimet")
-                return kassakaappihuone()
+                return 
             
             #Jos koodi on väärin. Menee takaisin kassakaappi() kohtaan
             else:
                 print("Koodi on väärin. Kassakaappi pysyy lukittuna.")
-                return kassakaappi()
+                return 
             
         #Pelaaja ei avaa kassakaappia.
         elif kassakaappi_kysymys == "2":
             print("Et avaa kassakaappia")
 
             #Palaa takaisin. Menee kassakaappihuone() kohtaan
-            return kassakaappihuone()
+            return
         
         #Pelaaja valitsee vaihtoehdon, joka ei ole mahdollinen
         else:
@@ -308,40 +334,39 @@ def kassakaappi():
 def oikea_ovi():
     while True:
         print("Ovi vaikuttaa olevan tiukasti kiinni. Voit varmaan kuitenkin avata sen kovalla iskulla.")
-        print("1.Kyllä")
+        print("1. Kyllä")
         print("2. Ei")
         oikea_ovi_kysymys = kysy("Yritätkö avata oven? ")
+        print()
 
-        #Pelaaja avaa oven
         if oikea_ovi_kysymys == "1":
             tallenna_valinta("Avasi oikealla sijaitsevan oven")
             print("Paiskaat koko kehon voimalla ovea.")
             print("Ovi aukeaa, aiheuttaen ulkoilman pääsevän sisälle. Ilma on raikkaampaa ulkona, mutta on myös kylmempi.")
-            print("Katsoessa ympärille huomaat melkein pelkkää metsää, kuitenkin talon edustalla on hylätty auto.")
+            ulkona()
+            return
 
-            print("1. Mene auton luokse")
-            print("2. Mene takaisin sisälle")
-            ulkona_kysymys = kysy("Mitä haluat tehdä? ")
-
-            #Menee auton luokse. Menee auto() kohtaan
-            if ulkona_kysymys == "1":
-                tallenna_valinta("Meni auton luokse")
-                auto()
-
-                #Menee takaisin käytävä vaihtoehtoon. Menee kaytava() kohtaan
-            elif ulkona_kysymys == "2":
-                print("Menet takaisin sisälle")
-                return kaytava()
-            
-            #Pelaaja valitsee vaihtoehdon, joka ei ole mahdollinen
-            else:
-                print("Valitse jokin vaihtoehdoista (1 tai 2)")
-            
-        #Menee takaisin käytävä vaihtoehtoon
         elif oikea_ovi_kysymys == "2":
             print("Et avaa ovea")
-            return kaytava()
-        #Pelaaja valitsee vaihtoehdon, joka ei ole mahdollinen
+            return
+
+        else:
+            print("Valitse jokin vaihtoehdoista (1 tai 2)")
+
+def ulkona():
+    print("Katsoessa ympärille huomaat melkein pelkkää metsää, kuitenkin talon edustalla on hylätty auto.")
+    while True:
+        print("1. Mene auton luokse")
+        print("2. Mene takaisin sisälle")
+        ulkona_kysymys = kysy("Mitä haluat tehdä? ")
+        print()
+
+        if ulkona_kysymys == "1":
+            tallenna_valinta("Meni auton luokse")
+            auto()
+        elif ulkona_kysymys == "2":
+            print("Menet takaisin sisälle")
+            return
         else:
             print("Valitse jokin vaihtoehdoista (1 tai 2)")
 
@@ -355,11 +380,12 @@ def auto():
         print("2. Katso voitko avata auton oven")
 
         auto_kysymys = kysy("Mitä haluat tehdä? ")
+        print()
 
         #Palaa takisin käytävälle. Menee kaytava() kohtaan
         if auto_kysymys == "1":
             print("Menet takaisin taloon")
-            return kaytava()
+            return
 
         #Onnistui avaamaan auton/voitti pelin
         elif auto_kysymys == "2":
@@ -367,8 +393,9 @@ def auto():
                 tallenna_valinta("Avasi oven ja sai auton käyntiin, voitti pelin")
                 print("Autonavaimet, jotka löysit talosta loksahtavat autonlukkoon, saat sen auki ja pääset sisälle. Onneksesi auto toimii ja voit lähteä ajamaan pois.")
                 print("Nimetön sankari jatkaa matkaansa autolla, jättäen taakseen hylätyn talon.")
+                time.sleep(3)
                 print()
-                print("Tarina päätty tähän. Onneksi olkoon! Olet voittanut pelin!")
+                print("Tarina päättyy tähän. Onneksi olkoon! Olet voittanut pelin!")
                 quit()
 
             else:
@@ -378,22 +405,29 @@ def auto():
                 print("Huomaat kuitenkin ikkunan olevan tarpeeksi rikki työntääksesi kätesi sen läpi.")
                 print("Ehkä voisit yrittää avata auton sisältä päin työntämällä kätesi rikkinäisen ikkunan läpi?")
 
-                print("1. Kyllä")
-                print("2. Ei")
-                tyonna = kysy("Työnnätkö? ")
+                while True:
+                    print("1. Kyllä")
+                    print("2. Ei")
+                    tyonna = kysy("Työnnätkö? ")
+                    print()
 
-                #Pelaaja työntää käden läpi:
-                if tyonna == "1":
-                    tallenna_valinta("Työnsi kätensä ikkunan läpi")
-                    print("Kurotat kätesi varovasti ikkunan läpi.")
-                    print("Onneksesi onnistut siinä ilman vahinkoja ja saat oven auki sisältä päin.")
-                    print("Huomaat auton penkillä olevan rikkinäisen kartan ja päätät ottaa sen mukaan")
-                    print("Saat seuraavan esineen: Rikkinäinen kartta")
-                    #Kartta lisätään
-                    taskut.append("Rikkinäinen kartta")
+                    #Pelaaja työntää käden läpi:
+                    if tyonna == "1":
+                        tallenna_valinta("Työnsi kätensä ikkunan läpi")
+                        print("Kurotat kätesi varovasti ikkunan läpi.")
+                        print("Onneksesi onnistut siinä ilman vahinkoja ja saat oven auki sisältä päin.")
+                        print("Huomaat auton penkillä olevan rikkinäisen kartan ja päätät ottaa sen mukaan")
+                        print("Saat seuraavan esineen: Rikkinäinen kartta")
+                        #Kartta lisätään
+                        taskut.append("Rikkinäinen kartta")
+                        break
 
-                #Pelaaja ei työnnä kättä läpi. Menee takaisin kaytava() kohtaan
-                elif tyonna == "2":
-                    print("Päätät olla avaamatta autoa")
-                    return kaytava()
-aloitus()
+                    #Pelaaja ei työnnä kättä läpi. Menee takaisin kaytava() kohtaan
+                    elif tyonna == "2":
+                        print("Päätät olla avaamatta autoa")
+                        return
+                    else:
+                        print("Valitse jokin vaihtoehdoista (1 tai 2)")
+        else:
+            print("Valitse jokin vaihtoehdoista (1 tai 2)")
+intro()
